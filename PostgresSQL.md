@@ -1,6 +1,6 @@
 # Welcome to the postgresSQL wiki!
 
-## # select duplicate:
+ ## Select Duplicate:
  ### a) Without CTE:
 ```
 select name,age,addresss,count(1) from customera 
