@@ -2,8 +2,10 @@
 
 ## # select duplicate:
  ### a) Without CTE:
-`**select name,age,addresss,count(1) from customera **`
-`**group by name,age,address having count(1)>1;**`
+```
+**select name,age,addresss,count(1) from customera **
+**group by name,age,address having count(1)>1;**
+```
 
 b) With CTE:
 `with cte (name,address) as (`
