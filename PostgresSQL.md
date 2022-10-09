@@ -26,3 +26,15 @@ select max(id) from customera
 group by name,age,address having count(1)>1
 ) ;
 ```
+
+### b) WITH CTE:
+```
+with CTE(id,name,address,row_n) as (
+	select id,name,address, row_number()  
+	over(partition  by name,address order by id) 
+	as row_n from customera
+)
+delete from customera where id in
+(select id from cte where row_n>1
+ );
+```
