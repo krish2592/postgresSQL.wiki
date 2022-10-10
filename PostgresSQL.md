@@ -70,3 +70,11 @@ select *, max(salary) over w max_sal, min(salary) over w min_sal from employee
 window w as (partition by dept_name)
 	) x where (x.salary=max_sal or x.salary=min_sal);
 ```
+
+b) Using self join:
+```
+select * from(
+select *, max(salary) over w max_sal, min(salary) over w min_sal from employee
+window w as (partition by dept_name)
+	) x where (x.salary=max_sal or x.salary=min_sal);
+```
