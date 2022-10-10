@@ -3,8 +3,11 @@
  ## Select Duplicate:
  ### a) Without CTE:
 ```
-select name,age,addresss,count(1) from customera 
-group by name,age,address having count(1)>1;
+select * from  users where customera not in(
+select min(id) from customers 
+group by name, address,age
+order by name
+);
 ```
 
 ### b) With CTE:
