@@ -9,6 +9,14 @@ group by name, address,age
 order by name
 );
 ```
+b) Without CTE using row_number():
+```
+select * from (
+select *, row_number() 
+	over(partition by user_name,email order by user_id asc) 
+	row_no from users
+	) x where row_no<>1;
+```
 
 ### b) With CTE:
 ```
