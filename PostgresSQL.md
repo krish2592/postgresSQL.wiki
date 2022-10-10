@@ -59,3 +59,14 @@ delete from customera where id in
 (select id from cte where row_n>1
  );
 ```
+
+
+### Que: Write a SQL query to display only the details of employees who either earn the highest salary or the lowest salary in each department from the employee table.
+
+Ans: a) 
+```
+select * from(
+select *, max(salary) over w max_sal, min(salary) over w min_sal from employee
+window w as (partition by dept_name)
+	) x where (x.salary=max_sal or x.salary=min_sal);
+```
