@@ -29,6 +29,17 @@ order by name
 );
 ```
 
+### b) Without CTE using row_number():
+```
+delete from users where user_id in (
+select user_id from (
+select *, row_number() 
+	over(partition by user_name,email order by user_id asc) 
+	row_no from users
+	) x where row_no<>1
+	);
+```
+
 ### b) WITH CTE:
 ```
 with CTE(id,name,address,row_n) as (
