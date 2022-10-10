@@ -9,7 +9,7 @@ group by name, address,age
 order by name
 );
 ```
-b) Without CTE using row_number():
+### b) Without CTE using row_number():
 ```
 select * from (
 select *, row_number() 
@@ -18,7 +18,7 @@ select *, row_number()
 	) x where row_no<>1;
 ```
 
-### b) With CTE:
+### c) With CTE:
 ```
 with cte (name,address) as (
 	select name,address, row_number()  over(partition  by name,address order by id) row_n from customera
@@ -48,7 +48,7 @@ select *, row_number()
 	);
 ```
 
-### b) WITH CTE:
+### c) WITH CTE:
 ```
 with CTE(id,name,address,row_n) as (
 	select id,name,address, row_number()  
