@@ -3,7 +3,7 @@
  ## Select Duplicate:
  ### a) Without CTE:
 ```
-select * from  users where customera not in(
+select * from  customera where id not in(
 select min(id) from customers 
 group by name, address,age
 order by name
