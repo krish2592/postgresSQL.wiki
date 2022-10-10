@@ -73,8 +73,8 @@ window w as (partition by dept_name)
 
 b) Using self join:
 ```
-select * from(
+select * from employee e join(
 select *, max(salary) over w max_sal, min(salary) over w min_sal from employee
 window w as (partition by dept_name)
-	) x where (x.salary=max_sal or x.salary=min_sal);
+	) x on  x.emp_id=e.emp_id and (x.salary=max_sal or x.salary=min_sal) order by x.dept_name, x.salary;
 ```
