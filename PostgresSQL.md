@@ -22,12 +22,11 @@ select * from cte where row_n>1;
 
 ### a) Without CTE:
 ```
-delete from customera
-where id in
-(
-select max(id) from customera
-group by name,age,address having count(1)>1
-) ;
+delete from  customera where id not in(
+select min(id) from customers 
+group by name, address,age
+order by name
+);
 ```
 
 ### b) WITH CTE:
